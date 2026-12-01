@@ -341,13 +341,13 @@ jobs:
         run: |
           if [[ $HAS_CHANGES == 'true' ]]
           then
-            git fetch origin ${{ github.base_ref }}
-            main_diff=$(git diff origin/${{ github.base_ref }} lavamoat/browserify/main/policy.json | md5sum | cut -d' ' -f1)
+            git fetch origin "$GITHUB_BASE_REF"
+            main_diff=$(git diff "origin/$GITHUB_BASE_REF" -- lavamoat/browserify/main/policy.json | md5sum | cut -d' ' -f1)
             for folder in lavamoat/browserify/*/; do
               if [ "$folder" != "lavamoat/browserify/main/" ]; then
                 file="${folder}policy.json"
                 if [ -f "$file" ]; then
-                  diff=$(git diff origin/${{ github.base_ref }} "$file" | md5sum | cut -d' ' -f1)
+                  diff=$(git diff "origin/$GITHUB_BASE_REF" -- "$file" | md5sum | cut -d' ' -f1)
                   if [ "$diff" = "$main_diff" ]; then
                     echo "✅ ${folder}policy.json changes match main/policy.json policy changes"
                   else
