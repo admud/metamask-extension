@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Remove RCA-needed label
-        uses: MetaMask/github-tools/.github/actions/remove-rca-needed-label-sheets@v1
+        uses: MetaMask/github-tools/.github/actions/remove-rca-needed-label-sheets@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           spreadsheet-id: '1Y16QEnDwZuR3DAQIe3T5LTWy1ye07GNYqxIei_cMg24'
           sheet-name: 'Form Responses 1'

@@ -15,7 +15,7 @@ jobs:
         github.event.comment.author_association == 'MEMBER' ||
         github.event.comment.author_association == 'OWNER'
       )
-    uses: MetaMask/github-tools/.github/workflows/merge-approved-pr.yml@v1
+    uses: MetaMask/github-tools/.github/workflows/merge-approved-pr.yml@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
     with:
       pr-number: ${{ github.event.issue.number }}
       # Merge PRs from stable-main-X.Y.Z into main

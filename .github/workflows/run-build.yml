@@ -92,7 +92,7 @@ jobs:
     steps:
       - name: Checkout and setup environment
         if: ${{ env.SHOULD_BUILD == 'true' }}
-        uses: MetaMask/action-checkout-and-setup@v1
+        uses: MetaMask/action-checkout-and-setup@392abd40aa6a0600a3c0ef4af75851662587e6ec # v1
         with:
           is-high-risk-environment: true
           skip-allow-scripts: true
@@ -112,7 +112,7 @@ jobs:
 
       - name: Upload artifact '${{ inputs.build-name }}'
         if: ${{ env.SHOULD_BUILD == 'true' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ inputs.build-name }}
           path: |
@@ -121,7 +121,7 @@ jobs:
 
       - name: Upload 'builds' to S3
         if: ${{ env.SHOULD_BUILD == 'true' && vars.AWS_REGION && vars.AWS_IAM_ROLE && vars.AWS_S3_BUCKET }}
-        uses: MetaMask/github-tools/.github/actions/upload-s3@v1
+        uses: MetaMask/github-tools/.github/actions/upload-s3@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.AWS_IAM_ROLE }}

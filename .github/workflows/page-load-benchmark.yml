@@ -37,7 +37,7 @@ jobs:
     steps:
       - name: Checkout and setup environment
         if: ${{ env.IS_PR_OR_MAIN }}
-        uses: MetaMask/action-checkout-and-setup@v1
+        uses: MetaMask/action-checkout-and-setup@392abd40aa6a0600a3c0ef4af75851662587e6ec # v1
         with:
           is-high-risk-environment: false
           skip-allow-scripts: true
@@ -45,7 +45,7 @@ jobs:
 
       - name: Download artifact 'build-test-browserify'
         if: ${{ env.IS_PR_OR_MAIN }}
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: build-test-browserify
           github-token: ${{ secrets.GITHUB_TOKEN }} # This is required when downloading artifacts from a different repository or from a different workflow run.
@@ -61,7 +61,7 @@ jobs:
 
       - name: Upload benchmark results (github artifacts)
         if: ${{ env.IS_PR_OR_MAIN }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: page-load-benchmark-results
           path: test-artifacts/benchmarks/page-load-benchmark-results.json
