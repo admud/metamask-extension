@@ -21,7 +21,7 @@ jobs:
       pull-requests: write
     steps:
       - name: Create release pull request
-        uses: MetaMask/github-tools/.github/actions/create-release-pr@v1
+        uses: MetaMask/github-tools/.github/actions/create-release-pr@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           platform: extension
           semver-version: ${{ inputs.semver-version }}

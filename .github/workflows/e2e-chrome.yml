@@ -123,13 +123,13 @@ jobs:
       JOB_NAME: test-e2e-chrome-api-specs
     steps:
       - name: Download html report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: ${{ env.JOB_NAME }}
           path: ${{ env.HTML_REPORT_PATH }}
 
       - name: Upload html report to S3
-        uses: MetaMask/github-tools/.github/actions/upload-s3@v1
+        uses: MetaMask/github-tools/.github/actions/upload-s3@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.AWS_IAM_ROLE }}
@@ -166,13 +166,13 @@ jobs:
       JOB_NAME: test-e2e-chrome-api-specs-multichain
     steps:
       - name: Download html report
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: ${{ env.JOB_NAME }}
           path: ${{ env.HTML_REPORT_PATH }}
 
       - name: Upload html report to S3
-        uses: MetaMask/github-tools/.github/actions/upload-s3@v1
+        uses: MetaMask/github-tools/.github/actions/upload-s3@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           aws-region: ${{ vars.AWS_REGION }}
           role-to-assume: ${{ vars.AWS_IAM_ROLE }}
@@ -205,14 +205,14 @@ jobs:
       TEST_RUNS_PATH: test/test-results/test-runs-chrome.json
     steps:
       - name: Checkout and setup environment
-        uses: MetaMask/action-checkout-and-setup@v1
+        uses: MetaMask/action-checkout-and-setup@392abd40aa6a0600a3c0ef4af75851662587e6ec # v1
         with:
           is-high-risk-environment: false
           skip-allow-scripts: true
           use-yarn-hydrate: true
 
       - name: Download test results
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: .
           pattern: test-e2e-chrome*
@@ -222,7 +222,7 @@ jobs:
         run: yarn tsx .github/scripts/create-e2e-test-report.ts
 
       - name: Upload test runs
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: test-e2e-chrome-report
           path: ${{ env.TEST_RUNS_PATH }}

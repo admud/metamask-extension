@@ -78,7 +78,7 @@ jobs:
       IS_SIDEPANEL: true
     steps:
       - name: Checkout and setup environment
-        uses: MetaMask/action-checkout-and-setup@v1
+        uses: MetaMask/action-checkout-and-setup@392abd40aa6a0600a3c0ef4af75851662587e6ec # v1
         with:
           is-high-risk-environment: false
           skip-allow-scripts: true
@@ -86,7 +86,7 @@ jobs:
 
       - name: Restore .metamask folder
         id: restore-metamask
-        uses: actions/cache/restore@v4
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with:
           path: .metamask
           key: .metamask-${{ hashFiles('yarn.lock') }}
@@ -100,7 +100,7 @@ jobs:
         if: ${{ inputs.build-artifact != '' }}
         id: download-build-artifact
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: ${{ inputs.build-artifact }}
           github-token: ${{ secrets.GITHUB_TOKEN }} # This is required when downloading artifacts from a different repository or from a different workflow run.
@@ -117,7 +117,7 @@ jobs:
         if: ${{ env.BRANCH != 'main' }}
         id: download-changed-files
         continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: changed-files
           path: ./changed-files/
@@ -127,7 +127,7 @@ jobs:
         if: ${{ steps.download-changed-files.outcome == 'failure' }}
 
       - name: Download test-runs-for-splitting
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         continue-on-error: true
         with:
           name: test-runs-for-splitting
@@ -142,7 +142,7 @@ jobs:
 
       - name: Upload test artifacts
         if: ${{ !cancelled() }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ env.JOB_NAME }}
           path: ${{ inputs.test-artifacts-path }}

@@ -17,7 +17,7 @@ jobs:
       next-version: ${{ env.NEXT_SEMVER_VERSION }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
@@ -39,7 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Run stable sync
-        uses: MetaMask/github-tools/.github/actions/stable-sync@v1
+        uses: MetaMask/github-tools/.github/actions/stable-sync@c0006fff89d70f7b1063d47cabb7ab09b3782ba3 # v1
         with:
           semver-version: ${{ needs.get-next-version.outputs.next-version }}
           repo-type: 'extension'
